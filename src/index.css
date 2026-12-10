@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+@import '@fontsource/anton/400.css';
+@import '@fontsource/geist-sans/400.css';
+@import '@fontsource/geist-sans/500.css';
+@import '@fontsource/geist-sans/600.css';
+@import '@fontsource/geist-sans/700.css';
+@import '@fontsource/geist-mono/500.css';
+
+@theme {
+  --font-sans: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --color-bone: #f2f1ec; /* fondo */
+  --color-ink: #0e0e10; /* texto y barra */
+  --color-blue: #2d3bff; /* principal */
+  --color-coral: #ff5b3a; /* acento */
+  --color-sun: #ffe45c; /* destacado */
+  --color-sky: #e4e7ff;
+  --color-mute: #77767f;
+  --color-line: #e2e0d8;
+  --color-go: #13854a; /* todo bien */
+  --color-mint: #7cffb2;
+  --color-coal: #1b1b1f; /* tarjetas en fondo oscuro */
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: #dad8d0;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 14px;
+  }
+}
+
+@layer components {
+  /* títulos grandes condensados */
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+  }
+  .cap {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--color-mute);
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  55%, 100% { transform: translateX(520%) skewX(-20deg); }
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- modo oscuro ----------
+   Se activa con <html data-theme="dark">. Cambia la paleta y algunas clases puntuales,
+   así no hay que tocar cada pantalla. */
+:root {
+  --surface: #ffffff;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #1a1a1f;
+  --color-bone: #0d0d10;
+  --color-sky: #22254a;
+  --color-mute: #9b9aa4;
+  --color-line: #2c2c33;
+  --color-coal: #24242b;
+}
+[data-theme='dark'] body {
+  background: #050506;
+  color: #f2f1ec;
+}
+[data-theme='dark'] .bg-white { background-color: var(--surface); }
+[data-theme='dark'] .text-ink { color: #f2f1ec; }
+[data-theme='dark'] .border-ink { border-color: #f2f1ec; }
+[data-theme='dark'] .bg-ink { background-color: #1f1f26; }
+[data-theme='dark'] .bg-ink\/20 { background-color: rgb(255 255 255 / 0.2); }
+/* fondos claros que siguen claros: el texto vuelve a ser oscuro */
+[data-theme='dark'] :is(.bg-sun, .bg-mint, .bg-\[\#fff\]),
+[data-theme='dark'] :is(.bg-sun, .bg-mint, .bg-\[\#fff\]) .text-ink,
+[data-theme='dark'] :is(.bg-sun, .bg-mint, .bg-\[\#fff\]).text-ink { color: #0e0e10; }
+/* tintes pastel → versiones oscuras */
+[data-theme='dark'] .bg-\[\#DCF7E6\] { background-color: #123323; }
+[data-theme='dark'] .bg-\[\#FFE4DD\] { background-color: #3d2019; }
+[data-theme='dark'] .bg-\[\#FFF1D6\] { background-color: #3a2d12; }
+[data-theme='dark'] .bg-\[\#E3F4FF\] { background-color: #0f2a3b; }
+[data-theme='dark'] .text-\[\#9A5B00\] { color: #ffc861; }
+[data-theme='dark'] .text-go { color: #4fe08f; }
+[data-theme='dark'] .text-blue { color: #8a93ff; }
+[data-theme='dark'] .bg-blue .text-blue, [data-theme='dark'] .bg-white.text-blue { color: #8a93ff; }

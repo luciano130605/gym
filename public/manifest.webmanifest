@@ -1,0 +1,24 @@
+{
+  "name": "Fierro Gym",
+  "short_name": "Fierro",
+  "description": "Tu pase con QR, tus clases y tu cuota en un solo lugar.",
+  "lang": "es-AR",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F1EC",
+  "theme_color": "#F2F1EC",
+  "categories": ["fitness", "health", "sports"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Mi pase", "short_name": "Pase", "url": "/?tab=home", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Reservar clase", "short_name": "Clases", "url": "/?tab=classes", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
