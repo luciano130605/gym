@@ -1,7 +1,7 @@
 # Fierro Gym · app de socios
 
 La app que usan los socios en el celu: pase de entrada con QR, clases con cupo, cuota y pagos, perfil.
-Está en **gym.lucianodelapena.com** (AWS Amplify) y se instala como app (PWA).
+Está en **gym.lucianodelapena.com** (Vercel) y se instala como app (PWA).
 
 Es una de tres partes:
 
@@ -33,10 +33,7 @@ Cuenta de prueba: **sofi@fierro.gym / fierro123**.
 - `src/store/AppStore.tsx`: muestra la última cuenta guardada al toque, aplica cada acción enseguida y la confirma con el back; si el back dice que no, la deshace.
 - `src/lib/pass.ts`: el QR va firmado con la clave del socio y cambia cada 30 s. Lo valida el back en la puerta.
 
-## Amplify
+## Deploy
 
-- Build: `amplify.yml` (sale a `dist/`). Headers: `customHttp.yml`.
-- Reglas de reescritura (en la consola de Amplify):
-  - `/r/<*>` → `/invite.html` (200) para los links de "Traé un amigo"
-  - `</^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webmanifest|webp)$)([^.]+$)/>` → `/index.html` (200)
-- Variables: `VITE_API_URL`, `VITE_SITE_URL`.
+Vercel (se publica solo con cada push a `main`). Variable: `VITE_API_URL`.
+`vercel.json` tiene las reescrituras: `/r/<nombre>` → `invite.html` para los links de "Traé un amigo".
